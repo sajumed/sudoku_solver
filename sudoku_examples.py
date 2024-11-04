@@ -1,5 +1,5 @@
 """
-Example Sudoku puzzles for testing
+Predefined Sudoku puzzles for testing
 """
 
 # Easy Sudoku puzzle
@@ -28,7 +28,7 @@ HARD_SUDOKU = [
     [0, 0, 0, 0, 4, 0, 0, 0, 9]
 ]
 
-# Empty board for custom puzzles
+# Empty board for custom input
 EMPTY_BOARD = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -41,13 +41,13 @@ EMPTY_BOARD = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0]
 ]
 
-def get_example_puzzle(difficulty="easy"):
+def get_example(example_name):
     """
-    Get example puzzle by difficulty
+    Get a predefined Sudoku example
     """
-    puzzles = {
-        "easy": EASY_SUDOKU,
-        "hard": HARD_SUDOKU,
-        "empty": EMPTY_BOARD
+    examples = {
+        'easy': EASY_SUDOKU,
+        'hard': HARD_SUDOKU,
+        'empty': EMPTY_BOARD
     }
-    return [row[:] for row in puzzles.get(difficulty, EASY_SUDOKU)]
+    return [row[:] for row in examples.get(example_name, EASY_SUDOKU)]
