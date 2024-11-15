@@ -1,56 +1,134 @@
 """
-Main script to run the Sudoku solver
+Main entry point for the Sudoku Solver
+Run this file to use the solver
 """
-from sudoku_solver import solve_sudoku, print_board
-from sudoku_examples import get_example_puzzle
+
+from sudoku_solver import SudokuSolver
+from sudoku_utils import create_board_from_string
 import time
 
 def main():
-    print("=== Sudoku Solver ===")
-    print("1. Solve easy example")
-    print("2. Solve hard example")
-    print("3. Solve custom puzzle")
+    print("🎯 Sudoku Solver using Backtracking Algorithm")
+    print("=" * 50)
     
-    choice = input("\nChoose an option (1-3): ").strip()
+    while True:
+        print("\nChoose an option:")
+        print("1. Solve example puzzle")
+        print("2. Enter puzzle as string (81 characters)")
+        print("3. Enter puzzle manually")
+        print("4. Exit")
+        
+        choice = input("\nEnter your choice (1-4): ").strip()
+        
+        if choice == "1":
+            solve_example()
+        elif choice == "2":
+            solve_from_string_input()
+        elif choice == "3":
+            solve_manual_input()
+        elif choice == "4":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+def solve_example():
+    """Solve a built-in example puzzle"""
+    example_string = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
     
-    if choice == "1":
-        board = get_example_puzzle("easy")
-        print("\nEasy Sudoku Puzzle:")
-        print_board(board)
+    try:
+        board = create_board_from_string(example_string)
+        solver = SudokuSolver(board)
         
-    elif choice == "2":
-        board = get_example_puzzle("hard")
-        print("\nHard Sudoku Puzzle:")
-        print_board(board)
+        print("\nExample Puzzle:")
+        solver.print_board()
         
-    elif choice == "3":
-        board = get_example_puzzle("empty")
-        print("\nEnter your Sudoku puzzle (use 0 for empty cells):")
+        start_time = time.time()
+        if solver.solve():
+            end_time = time.time()
+            
+            print("\nSolved Puzzle:")
+            solver.print_board()
+            print(f"\nTime taken: {end_time - start_time:.4f} seconds")
+        else:
+            print("\nNo solution exists for this puzzle")
+            
+    except Exception as e:
+        print(f"Error: {e}")
+
+def solve_from_string_input():
+    """Solve puzzle from user string input"""
+    print("\nEnter the Sudoku puzzle as a string of 81 characters.")
+    print("Use numbers 1-9 for given cells and 0 or . for empty cells.")
+    print("Example: 530070000600195000098000060800060003400803001700020006060000280000419005000080079")
+    
+    puzzle_string = input("\nEnter puzzle string: ").strip()
+    
+    # Replace dots with zeros and remove any spaces
+    puzzle_string = puzzle_string.replace('.', '0').replace(' ', '')
+    
+    try:
+        board = create_board_from_string(puzzle_string)
+        solver = SudokuSolver(board)
+        
+        print("\nInput Puzzle:")
+        solver.print_board()
+        
+        start_time = time.time()
+        if solver.solve():
+            end_time = time.time()
+            
+            print("\nSolved Puzzle:")
+            solver.print_board()
+            print(f"\nTime taken: {end_time - start_time:.4f} seconds")
+        else:
+            print("\nNo solution exists for this puzzle")
+            
+    except Exception as e:
+        print(f"Error: {e}")
+
+def solve_manual_input():
+    """Solve puzzle from manual row-by-row input"""
+    print("\nEnter the Sudoku puzzle row by row.")
+    print("Use numbers 1-9 for given cells and 0 for empty cells.")
+    print("Separate numbers with spaces.")
+    print("Example for first row: 5 3 0 0 7 0 0 0 0")
+    
+    board = []
+    try:
         for i in range(9):
-            row_input = input(f"Row {i+1} (9 numbers separated by spaces): ").split()
-            if len(row_input) != 9:
-                print("Error: Please enter exactly 9 numbers")
-                return
-            board[i] = [int(num) for num in row_input]
+            while True:
+                row_input = input(f"Enter row {i+1}: ").strip()
+                numbers = row_input.split()
+                
+                if len(numbers) != 9:
+                    print("Please enter exactly 9 numbers separated by spaces")
+                    continue
+                
+                try:
+                    row = [int(num) for num in numbers]
+                    board.append(row)
+                    break
+                except ValueError:
+                    print("Please enter only numbers 0-9")
         
-        print("\nYour Sudoku Puzzle:")
-        print_board(board)
-    
-    else:
-        print("Invalid choice!")
-        return
-    
-    # Solve the puzzle
-    print("\nSolving...")
-    start_time = time.time()
-    
-    if solve_sudoku(board):
-        end_time = time.time()
-        print(f"\nSolved in {end_time - start_time:.4f} seconds!")
-        print("\nSolution:")
-        print_board(board)
-    else:
-        print("\nNo solution exists for this Sudoku puzzle!")
+        solver = SudokuSolver(board)
+        
+        print("\nInput Puzzle:")
+        solver.print_board()
+        
+        start_time = time.time()
+        if solver.solve():
+            end_time = time.time()
+            
+            print("\nSolved Puzzle:")
+            solver.print_board()
+            print(f"\nTime taken: {end_time - start_time:.4f} seconds")
+        else:
+            print("\nNo solution exists for this puzzle")
+            
+    except Exception as e:
+        print(f"Error: {e}")
 
 if __name__ == "__main__":
     main()
