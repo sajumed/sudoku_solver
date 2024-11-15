@@ -1,97 +1,77 @@
 # Sudoku Solver using Backtracking Algorithm
 
-A Python implementation of a Sudoku solver using the backtracking algorithm.
+## Overview
+This Python project implements a Sudoku solver using the backtracking algorithm. The solution is organized into multiple files for better maintainability and reusability.
 
-## Files Overview
+## Files Description
 
-- `sudoku_solver.py` - Main solver class with backtracking logic
-- `sudoku_utils.py` - Utility functions for board operations
-- `examples.py` - Example puzzles and demonstration code
-- `main.py` - Interactive command-line interface
+1. **`sudoku_solver.py`** - Core solver implementation with backtracking algorithm
+2. **`sudoku_examples.py`** - Predefined Sudoku puzzles for testing
+3. **`main.py`** - Main application demonstrating the solver with examples
+4. **`custom_solver.py`** - Interactive solver for user-input puzzles
 
 ## How to Use
 
 ### Quick Start
-
-1. Run the main program:
+Run the main demonstration:
 ```bash
 python main.py
 ```
+This will solve predefined easy and hard Sudoku puzzles and display the results.
 
-2. Follow the interactive menu to:
-   - Solve example puzzles
-   - Enter puzzles as strings
-   - Input puzzles manually
+### Solve Custom Puzzles
+1. Run the custom solver:
+```bash
+python custom_solver.py
+```
 
-### Using the Solver Programmatically
+2. Enter your Sudoku puzzle when prompted:
+   - Use numbers 1-9 for given cells
+   - Use 0 or any character for empty cells
+   - Enter each row as 9 numbers separated by spaces
 
+### Using in Your Code
 ```python
-from sudoku_solver import SudokuSolver
+from sudoku_solver import solve_sudoku, print_board
 
-# Create a puzzle (0 represents empty cells)
-puzzle = [
+# Create your Sudoku board (0 represents empty cells)
+board = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
     [6, 0, 0, 1, 9, 5, 0, 0, 0],
     [0, 9, 8, 0, 0, 0, 0, 6, 0],
-    [8, 0, 0, 0, 6, 0, 0, 0, 3],
-    [4, 0, 0, 8, 0, 3, 0, 0, 1],
-    [7, 0, 0, 0, 2, 0, 0, 0, 6],
-    [0, 6, 0, 0, 0, 0, 2, 8, 0],
-    [0, 0, 0, 4, 1, 9, 0, 0, 5],
-    [0, 0, 0, 0, 8, 0, 0, 7, 9]
+    # ... rest of the board
 ]
 
-# Create solver and solve
-solver = SudokuSolver(puzzle)
-if solver.solve():
-    print("Solved!")
-    solver.print_board()
+# Solve the puzzle
+if solve_sudoku(board):
+    print("Solution found:")
+    print_board(board)
 else:
-    print("No solution found")
+    print("No solution exists")
 ```
-
-### String Input Format
-
-You can also input puzzles as strings (81 characters):
-- Use numbers 1-9 for given cells
-- Use 0 or . for empty cells
-- Example: `"530070000600195000098000060800060003400803001700020006060000280000419005000080079"`
-
-```python
-from sudoku_utils import create_board_from_string
-
-puzzle_string = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
-board = create_board_from_string(puzzle_string)
-solver = SudokuSolver(board)
-solver.solve()
-```
-
-## Features
-
-- **Backtracking Algorithm**: Efficiently solves Sudoku puzzles
-- **Input Flexibility**: Accepts puzzles as 2D arrays or strings
-- **Validation**: Checks if solutions are valid
-- **Interactive Interface**: Easy-to-use command-line interface
-- **Performance Tracking**: Measures solving time
 
 ## Algorithm Explanation
 
-The backtracking algorithm works by:
-1. Finding the next empty cell
-2. Trying numbers 1-9 in that cell
-3. Checking if the number is valid (no conflicts in row, column, or 3x3 box)
-4. If valid, recursively solving the rest of the puzzle
-5. If no number works, backtracking to the previous cell
+The solver uses a **backtracking algorithm**:
+1. Find the next empty cell
+2. Try numbers 1-9 in that cell
+3. Check if the number is valid (no conflicts in row, column, or 3x3 box)
+4. If valid, place the number and recursively solve the rest
+5. If no number works, backtrack and try a different number
 
 ## Requirements
-
 - Python 3.6 or higher
-- No external dependencies
+- No external dependencies required
 
-## Running the Examples
+## Features
+- ✅ Solves any valid Sudoku puzzle
+- ✅ Handles easy to extremely hard puzzles
+- ✅ Clean, readable output format
+- ✅ Interactive mode for custom puzzles
+- ✅ Predefined examples for testing
+- ✅ Fast execution using efficient backtracking
 
-```bash
-python examples.py
-```
-
-This will demonstrate solving both easy and hard puzzles with validation.
+## Notes
+- The solver assumes the input puzzle is valid (has at least one solution)
+- For puzzles with multiple solutions, it will find one valid solution
+- Empty boards will be filled with a valid Sudoku configuration
