@@ -2,79 +2,96 @@
 
 A Python implementation of a Sudoku solver using the backtracking algorithm.
 
-## Files Structure
+## Files Overview
 
-- `sudoku_solver.py` - Core solver functions
-- `sudoku_examples.py` - Example Sudoku puzzles
-- `main.py` - Main executable script
-- `test_solver.py` - Test script for verification
+- `sudoku_solver.py` - Main solver class with backtracking logic
+- `sudoku_utils.py` - Utility functions for board operations
+- `examples.py` - Example puzzles and demonstration code
+- `main.py` - Interactive command-line interface
 
 ## How to Use
 
-### Option 1: Run the main program
+### Quick Start
+
+1. Run the main program:
 ```bash
 python main.py
 ```
 
-This will present you with a menu:
-1. **Solve easy example** - Solves a pre-defined easy Sudoku puzzle
-2. **Solve hard example** - Solves a pre-defined hard Sudoku puzzle  
-3. **Solve custom puzzle** - Allows you to input your own Sudoku puzzle
+2. Follow the interactive menu to:
+   - Solve example puzzles
+   - Enter puzzles as strings
+   - Input puzzles manually
 
-### Option 2: Use the solver in your code
+### Using the Solver Programmatically
+
 ```python
-from sudoku_solver import solve_sudoku, print_board
-from sudoku_examples import get_example_puzzle
+from sudoku_solver import SudokuSolver
 
-# Get a puzzle
-board = get_example_puzzle("easy")
+# Create a puzzle (0 represents empty cells)
+puzzle = [
+    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+    [0, 0, 0, 0, 8, 0, 0, 7, 9]
+]
 
-# Print original puzzle
-print("Original:")
-print_board(board)
-
-# Solve the puzzle
-if solve_sudoku(board):
-    print("Solved:")
-    print_board(board)
+# Create solver and solve
+solver = SudokuSolver(puzzle)
+if solver.solve():
+    print("Solved!")
+    solver.print_board()
 else:
-    print("No solution found!")
+    print("No solution found")
 ```
 
-### Option 3: Test the solver
-```bash
-python test_solver.py
+### String Input Format
+
+You can also input puzzles as strings (81 characters):
+- Use numbers 1-9 for given cells
+- Use 0 or . for empty cells
+- Example: `"530070000600195000098000060800060003400803001700020006060000280000419005000080079"`
+
+```python
+from sudoku_utils import create_board_from_string
+
+puzzle_string = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+board = create_board_from_string(puzzle_string)
+solver = SudokuSolver(board)
+solver.solve()
 ```
-
-## Input Format
-
-When entering custom puzzles, use `0` to represent empty cells. For example:
-```
-Row 1: 5 3 0 0 7 0 0 0 0
-Row 2: 6 0 0 1 9 5 0 0 0
-...
-```
-
-## Algorithm
-
-The solver uses a **backtracking algorithm** that:
-1. Finds the next empty cell
-2. Tries numbers 1-9 in that cell
-3. Checks if the placement is valid
-4. Recursively continues with the next cell
-5. Backtracks if no valid number is found
 
 ## Features
 
-- Solves any valid 9x9 Sudoku puzzle
-- Handles easy to extremely hard puzzles
-- Provides timing information
-- Clean, readable board display
-- Comprehensive testing
+- **Backtracking Algorithm**: Efficiently solves Sudoku puzzles
+- **Input Flexibility**: Accepts puzzles as 2D arrays or strings
+- **Validation**: Checks if solutions are valid
+- **Interactive Interface**: Easy-to-use command-line interface
+- **Performance Tracking**: Measures solving time
+
+## Algorithm Explanation
+
+The backtracking algorithm works by:
+1. Finding the next empty cell
+2. Trying numbers 1-9 in that cell
+3. Checking if the number is valid (no conflicts in row, column, or 3x3 box)
+4. If valid, recursively solving the rest of the puzzle
+5. If no number works, backtracking to the previous cell
 
 ## Requirements
 
 - Python 3.6 or higher
 - No external dependencies
 
-The solver is efficient and can handle most Sudoku puzzles quickly, though extremely hard puzzles might take a bit longer due to the nature of the backtracking algorithm.
+## Running the Examples
+
+```bash
+python examples.py
+```
+
+This will demonstrate solving both easy and hard puzzles with validation.
